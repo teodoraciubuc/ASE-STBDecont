@@ -41,7 +41,7 @@ secretariatului sa gestioneze aceste cereri.
 - [x] Testarea conexiunii la baza de date
 
 ### Epic 4 - Citirea datelor
-- [ ] Implementarea rutelor GET
+- [x] Implementarea rutelor GET
 - [ ] Afisarea cererilor de decontare
 - [ ] Afisarea perioadelor de depunere
 - [ ] Crearea componentelor reutilizabile

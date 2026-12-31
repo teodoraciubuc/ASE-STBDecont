@@ -137,3 +137,68 @@ cu reguli de securitate specifice fiecarei colectii.
 
 Am ales accesul prin API pentru centralizarea validarilor
 si a verificarilor de autorizare.
+
+## 9. Organizarea rutelor API
+
+Am ales sa organizam rutele API in fisiere separate,
+utilizand Express Router.
+
+- routes/periods.js - gestionarea perioadelor de depunere
+- routes/requests.js - gestionarea cererilor de decontare
+
+Aceasta organizare permite separarea responsabilitatilor
+si simplifica extinderea aplicatiei.
+
+Alternativa analizata a fost definirea tuturor rutelor
+in server.js, ceea ce ar fi ingreunat mentenanta
+pe masura dezvoltarii aplicatiei.
+
+## 10. Filtrarea datelor in Firestore
+
+Am implementat filtrarea cererilor dupa luna si status
+utilizand metoda where() din Firestore.
+
+Filtrele sunt optionale si pot fi utilizate individual
+sau simultan.
+
+Parametrii primiti prin URL sunt validati inainte de
+executarea interogarii pentru a preveni introducerea
+unor valori invalide.
+
+Am ales filtrarea la nivelul bazei de date pentru
+a reduce numarul documentelor transferate catre server.
+
+Alternativa analizata a fost citirea tuturor documentelor
+si filtrarea ulterioara in JavaScript.
+
+## 11. Gestionarea datelor calendaristice
+
+Perioadele de depunere utilizeaza campuri de tip
+Timestamp in Firestore.
+
+API-ul transforma aceste valori in format ISO 8601
+pentru a facilita prelucrarea lor in frontend.
+
+Am ales aceasta abordare pentru a asigura un format
+unitar de transmitere a datelor calendaristice.
+
+Alternativa analizata a fost transmiterea directa
+a obiectelor Timestamp catre frontend, ceea ce ar fi
+necesitat conversii suplimentare in interfata.
+
+## 12. Tratarea erorilor HTTP
+
+Am utilizat coduri de stare HTTP pentru comunicarea
+rezultatului operatiilor dintre server si interfata.
+
+- 200 - Operatie reusita
+- 400 - Parametri de filtrare invalizi
+- 404 - Resursa inexistenta
+- 500 - Eroare interna a serverului
+
+Am ales aceasta abordare pentru a permite interfetei
+sa identifice si sa trateze diferit fiecare situatie.
+
+In aceasta etapa, rutele sunt testate local,
+exclusiv cu date fictive. Autentificarea si autorizarea
+utilizatorilor vor fi implementate ulterior.

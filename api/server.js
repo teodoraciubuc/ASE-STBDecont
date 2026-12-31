@@ -1,5 +1,4 @@
 const express = require('express');
-const db = require('./firestore');
 
 const app = express();
 
@@ -20,7 +19,10 @@ app.get('/api/health', (req, res) => {
         message: 'Serverul functioneaza!'
     });
 });
-
-app.listen(PORT, () => {
+// Rutele pentru perioadele de depunere
+app.use('/api/periods', require('./routes/periods'));
+// Rutele pentru cererile de decontare
+app.use('/api/requests', require('./routes/requests'));
+app.listen(PORT, '127.0.0.1', () => {
     console.log(`Serverul ruleaza pe http://localhost:${PORT}`);
 });
